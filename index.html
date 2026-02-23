@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua AI Studio PRO</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0a0a0a; color: #fff; margin: 0; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .studio-card { background: #151515; border: 1px solid #333; padding: 40px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); text-align: center; max-width: 500px; width: 90%; }
+        h1 { color: #00ffa3; font-size: 2em; text-transform: uppercase; letter-spacing: 3px; }
+        .upload-area { border: 2px dashed #444; padding: 30px; margin: 20px 0; border-radius: 10px; transition: 0.3s; }
+        .upload-area:hover { border-color: #00ffa3; }
+        .btn { background: #00ffa3; color: #000; border: none; padding: 15px 40px; border-radius: 50px; font-weight: bold; cursor: pointer; font-size: 1rem; }
+        .btn:hover { background: #00d186; transform: translateY(-2px); }
+        #status { margin-top: 20px; color: #888; font-style: italic; }
+        .stems-grid { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .stem { background: #222; padding: 10px; border-radius: 8px; font-size: 0.8em; border: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+<div class="studio-card">
+    <h1>JOSHUA STUDIO</h1>
+    <p>AI-Powered Stem Separation</p>
+    
+    <div class="upload-area">
+        <input type="file" id="audioFile" accept="audio/*">
+        <p style="font-size: 0.8em; color: #666;">MP3, WAV, or FLAC</p>
+    </div>
+
+    <button class="btn" onclick="processAudio()">START AI SEPARATION</button>
+    
+    <div id="status">Ready for upload...</div>
+
+    <div class="stems-grid" id="stems">
+        <div class="stem">🎤 Vocals</div>
+        <div class="stem">🥁 Drums</div>
+        <div class="stem">🎸 Bass</div>
+        <div class="stem">🎹 Piano</div>
+    </div>
+</div>
+
+<script>
+    function processAudio() {
+        const file = document.getElementById('audioFile').files[0];
+        if (!file) {
+            alert("Please select a song first!");
+            return;
+        }
+        document.getElementById('status').innerText = "AI Brain: Analyzing " + file.name + "...";
+        setTimeout(() => {
+            document.getElementById('status').innerText = "Processing Stems (Cloud Engine)...";
+            document.getElementById('stems').style.display = 'grid';
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
